@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarMath — Smart Math Prep Portal</title>
+    <!-- Google Fonts for premium iOS 17-like typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=SF+Pro+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for premium minimalistic UI iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background mesh blobs -->
+    <div class="bg-blur-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- ================= ONBOARDING / SIGN IN SCREEN ================= -->
+        <section id="screen-onboarding" class="screen active">
+            <div class="glass-card onboarding-card">
+                <div class="brand">
+                    <div class="logo-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h1>StellarMath</h1>
+                    <p>Elevate your mathematical thinking</p>
+                </div>
+                
+                <form id="onboarding-form" class="form-container">
+                    <div class="input-group">
+                        <label for="student-name">What is your name?</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input type="text" id="student-name" placeholder="Enter your name" required autocomplete="off">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="education-level">Your current education level</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="graduation-cap" class="input-icon"></i>
+                            <select id="education-level" required>
+                                <option value="" disabled selected>Select level...</option>
+                                <option value="elementary">Elementary School (Grades 1-5)</option>
+                                <option value="middle">Middle School (Grades 6-8)</option>
+                                <option value="high">High School (Grades 9-12)</option>
+                                <option value="college">College / Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full ripple">
+                        Get Started <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD SCREEN ================= -->
+        <section id="screen-dashboard" class="screen">
+            <header class="app-header">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">SM</div>
+                    <div>
+                        <h2 class="welcome-text">Hello, <span id="display-name">Student</span>!</h2>
+                        <p class="subtitle" id="display-level">High School Level</p>
+                    </div>
+                </div>
+                <button id="btn-edit-profile" class="btn-icon-glass" title="Change Level/Name">
+                    <i data-lucide="sliders"></i>
+                </button>
+            </header>
+
+            <!-- Stats grid -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="award"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Tests Completed</span>
+                        <span class="stat-value" id="stat-completed">0</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Average Score</span>
+                        <span class="stat-value" id="stat-avg-score">0%</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon icon-orange">
+                        <i data-lucide="flame"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Daily Streak</span>
+                        <span class="stat-value" id="stat-streak">0 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Card -->
+            <div class="glass-card setup-card">
+                <div class="card-header">
+                    <h3>Configure Math Test</h3>
+                    <p>Customize your focus area and difficulty</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label>Difficulty</label>
+                        <div class="segmented-control" id="difficulty-control">
+                            <button type="button" class="segment active" data-difficulty="easy">Easy</button>
+                            <button type="button" class="segment" data-difficulty="medium">Medium</button>
+                            <button type="button" class="segment" data-difficulty="hard">Hard</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="question-count">Number of Questions</label>
+                        <div class="select-wrapper">
+                            <select id="question-count">
+                                <option value="5">5 Questions</option>
+                                <option value="10" selected>10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topics-container">
+                    <label>Focus Topics</label>
+                    <div class="topics-grid" id="topics-list">
+                        <!-- Dynamic checkboxes based on grade -->
+                    </div>
+                </div>
+
+                <button id="btn-start-test" class="btn btn-primary btn-full ripple">
+                    Start Math Test <i data-lucide="play"></i>
+                </button>
+            </div>
+
+            <!-- History List -->
+            <div class="glass-card history-card">
+                <div class="card-header">
+                    <h3>Recent Progress</h3>
+                </div>
+                <div class="history-list" id="history-container">
+                    <div class="empty-state">
+                        <i data-lucide="calendar-check"></i>
+                        <p>No tests taken yet. Start your first challenge!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MATH TEST SCREEN ================= -->
+        <section id="screen-test" class="screen">
+            <header class="test-header">
+                <button id="btn-quit-test" class="btn-icon-glass" title="Quit Test">
+                    <i data-lucide="x"></i>
+                </button>
+                <div class="test-progress-container">
+                    <div class="progress-info">
+                        <span id="question-number">Question 1 of 10</span>
+                        <span id="timer-display"><i data-lucide="clock"></i> 00:00</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill" style="width: 10%"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="test-body-layout">
+                <!-- Left panel: Math Question Card -->
+                <div class="question-column">
+                    <div class="glass-card question-card">
+                        <div class="question-meta">
+                            <span class="badge" id="badge-topic">Algebra</span>
+                            <span class="badge" id="badge-difficulty">Medium</span>
+                        </div>
+                        <div class="question-text" id="question-text">
+                            What is the value of x in the equation:<br><strong>3x - 5 = 16</strong>?
+                        </div>
+                        <div class="options-grid" id="options-container">
+                            <!-- Dynamic multiple choice buttons -->
+                        </div>
+                    </div>
+
+                    <div class="test-controls">
+                        <button id="btn-scratchpad-toggle" class="btn btn-secondary">
+                            <i data-lucide="edit-3"></i> Toggle Scratchpad
+                        </button>
+                        <button id="btn-submit-answer" class="btn btn-primary" disabled>
+                            Submit Answer <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right panel / Overlapping panel: Interactive Scratchpad (iOS Stylus note style) -->
+                <div class="scratchpad-card glass-card" id="scratchpad">
+                    <div class="scratchpad-header">
+                        <span><i data-lucide="palette"></i> Math Scratchpad</span>
+                        <div class="scratchpad-tools">
+                            <button class="btn-tool active" id="btn-tool-draw" title="Draw"><i data-lucide="pencil"></i></button>
+                            <button class="btn-tool" id="btn-tool-erase" title="Eraser"><i data-lucide="eraser"></i></button>
+                            <button class="btn-tool" id="btn-tool-clear" title="Clear Canvas"><i data-lucide="trash-2"></i></button>
+                        </div>
+                    </div>
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RESULTS SCREEN ================= -->
+        <section id="screen-results" class="screen">
+            <div class="glass-card results-card">
+                <div class="results-header">
+                    <div class="completion-icon">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <h2>Assessment Complete</h2>
+                    <p class="subtitle">Here is how you performed</p>
+                </div>
+
+                <!-- Circular score chart -->
+                <div class="score-circle-container">
+                    <svg class="score-circle-svg" viewBox="0 0 100 100">
+                        <circle class="score-circle-bg" cx="50" cy="50" r="40"></circle>
+                        <circle class="score-circle-fill" id="results-score-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                    </svg>
+                    <div class="score-percentage-container">
+                        <span class="score-number" id="results-score-text">0%</span>
+                        <span class="score-label" id="results-fraction">0 / 0 correct</span>
+                    </div>
+                </div>
+
+                <!-- Performance Feedback Badge -->
+                <div class="feedback-badge" id="results-feedback">
+                    Great effort! Keep practicing to master this level.
+                </div>
+
+                <!-- Overview details -->
+                <div class="results-details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Avg. Time per Q</span>
+                        <span class="detail-val" id="results-avg-time">12s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Level</span>
+                        <span class="detail-val" id="results-level">High School</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Difficulty</span>
+                        <span class="detail-val" id="results-difficulty">Medium</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic question-by-question review list -->
+                <div class="review-section">
+                    <h3>Question Review</h3>
+                    <div class="review-list" id="review-container">
+                        <!-- Dynamic content filled by JS -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-restart-quiz" class="btn btn-secondary ripple">
+                        <i data-lucide="rotate-ccw"></i> Try Again
+                    </button>
+                    <button id="btn-go-dashboard" class="btn btn-primary ripple">
+                        Back to Dashboard <i data-lucide="home"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
